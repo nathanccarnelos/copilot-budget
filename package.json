@@ -1,0 +1,64 @@
+{
+  "name": "copilot-budget",
+  "displayName": "Copilot Budget",
+  "description": "Mostra na status bar a recomendação de uso mensal do Copilot com base nos dias úteis.",
+  "version": "0.1.1",
+  "publisher": "nathan",
+  "license": "MIT",
+  "repository": { "type": "git", "url": "https://github.com/nathanccarnelos/copilot-budget" },
+  "engines": { "vscode": "^1.85.0" },
+  "categories": ["Other"],
+  "main": "./extension.js",
+  "activationEvents": ["onStartupFinished"],
+  "contributes": {
+    "commands": [
+      { "command": "copilotBudget.refresh", "title": "Copilot Budget: Atualizar" },
+      { "command": "copilotBudget.setUsage", "title": "Copilot Budget: Informar uso atual (%) manualmente" },
+      { "command": "copilotBudget.connect", "title": "Copilot Budget: Conectar ao GitHub" },
+      { "command": "copilotBudget.showLog", "title": "Copilot Budget: Mostrar log" }
+    ],
+    "configuration": {
+      "title": "Copilot Budget",
+      "properties": {
+        "copilotBudget.excludeHolidays": {
+          "type": "boolean",
+          "default": true,
+          "description": "Desconta feriados dos dias úteis."
+        },
+        "copilotBudget.fixedHolidays": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": ["01-01", "04-21", "05-01", "09-07", "10-12", "11-02", "11-15", "11-20", "12-25"],
+          "description": "Feriados fixos no formato MM-DD (padrão: nacionais do Brasil)."
+        },
+        "copilotBudget.includeGoodFriday": {
+          "type": "boolean",
+          "default": true,
+          "description": "Considera a Sexta-feira Santa (calculada pela Páscoa) como feriado."
+        },
+        "copilotBudget.extraHolidays": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": [],
+          "description": "Feriados extras no formato YYYY-MM-DD (municipais, folgas, recessos)."
+        },
+        "copilotBudget.countToday": {
+          "type": "boolean",
+          "default": true,
+          "description": "Inclui o dia de hoje na cota liberada até agora."
+        },
+        "copilotBudget.fetchUsage": {
+          "type": "boolean",
+          "default": true,
+          "description": "Tenta ler o uso real dos premium requests do Copilot usando sua sessão do GitHub no VS Code (endpoint interno, pode parar de funcionar)."
+        },
+        "copilotBudget.refreshMinutes": {
+          "type": "number",
+          "default": 15,
+          "minimum": 1,
+          "description": "Intervalo de atualização em minutos."
+        }
+      }
+    }
+  }
+}
